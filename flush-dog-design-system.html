@@ -3,39 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flush Dog — Design System</title>
+<title>Flush Dog — Design System v0.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- NOTE (rule 07): production must self-host all four families. CDN load is for this spec document only. -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@1,8..60,450;1,8..60,500&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#F1EBE0; --card:#FBF7F0; --card-2:#F6F1E7; --panel:#FFFDF9;
-    --ink:#1C1917; --esp:#4A3F35; --gray:#8A8178; --gray-2:#A79E90;
+    --ink:#1C1917; --esp:#4A3F35;
+    --gray:#6B6257;    /* v0.2: darkened from #8A8178 — 4.6:1 on paper, AA at 13px */
+    --gray-2:#857B6E;  /* v0.2: darkened from #A79E90 — large text / decorative only */
     --line:#E4DBCB; --line-2:#EAE2D4;
     --amber:#E1913A; --amber-d:#6B4310; --amber-t:#FBEFD7; --amber-ln:#ECD6AC;
     --green:#3E8A63; --green-d:#2C6647; --green-t:#E7F1EA;
-    --terra:#C05640; --terra-d:#8F3A29; --terra-t:#F7E7E2;
+    --terra:#C05640; --terra-text:#8F3A29; /* v0.2: text token added */ --terra-t:#F7E7E2;
+    --conf-hi:rgba(28,25,23,1); --conf-md:rgba(28,25,23,.62); --conf-lo:rgba(28,25,23,.38); /* v0.2: confidence scale */
+    --focus:#6B4310; /* v0.2: focus ring token */
     --f-disp:'Space Grotesk',system-ui,sans-serif;
     --f-body:'Inter',system-ui,sans-serif;
     --f-mono:'JetBrains Mono',ui-monospace,monospace;
+    --f-jimmy:'Source Serif 4',Georgia,serif; /* v0.2: Jimmy's voice — real italic */
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:var(--f-body);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.6}
+  body{font-family:var(--f-body);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.6} /* v0.2: base 15→16px */
   ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#D8CFBF;border-radius:6px}
   .ic{display:inline-block;vertical-align:-2px}
   a{color:var(--amber-d)}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
 
   .layout{display:grid;grid-template-columns:230px 1fr;max-width:1180px;margin:0 auto;gap:0}
-  /* NAV */
   nav.toc{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:34px 18px 34px 28px;border-right:.5px solid var(--line)}
   .toc .logo{display:flex;align-items:center;gap:9px;margin-bottom:26px}
   .toc .logo .mark{width:28px;height:28px;border-radius:7px;background:var(--amber);display:flex;align-items:center;justify-content:center}
   .toc .logo .mark svg{width:16px;height:16px;stroke:var(--ink);stroke-width:2.3;fill:none}
   .toc .logo b{font-family:var(--f-disp);font-size:17px;font-weight:600;letter-spacing:-.01em}
-  .toc a{display:block;font-size:13px;color:var(--esp);text-decoration:none;padding:6px 10px;border-radius:7px;margin-bottom:1px;font-weight:450}
+  .toc a{display:block;font-size:13.5px;color:var(--esp);text-decoration:none;padding:6px 10px;border-radius:7px;margin-bottom:1px;font-weight:450}
   .toc a:hover{background:var(--card-2)}
-  .toc a .n{font-family:var(--f-mono);font-size:11px;color:var(--gray-2);margin-right:8px}
+  .toc a .n{font-family:var(--f-mono);font-size:11px;color:var(--gray);margin-right:8px}
 
   main{padding:44px 56px 90px;min-width:0}
   section{margin-bottom:64px;scroll-margin-top:30px}
@@ -48,73 +54,108 @@
   strong{font-weight:600;color:var(--ink)}
   .hr{height:.5px;background:var(--line);margin:0 0 44px}
   .meta-line{font-family:var(--f-mono);font-size:12px;color:var(--gray);margin-bottom:36px}
+  .changelog{background:var(--card);border:.5px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;padding:14px 18px;margin-bottom:40px;max-width:72ch}
+  .changelog b{font-family:var(--f-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--amber-d);display:block;margin-bottom:7px}
+  .changelog p{font-size:14px;margin-bottom:6px}
 
   .rule{background:var(--card);border:.5px solid var(--line);border-radius:12px;padding:15px 18px;margin:16px 0;display:flex;gap:12px;max-width:72ch}
   .rule .badge{font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-d);background:var(--amber-t);padding:3px 8px;border-radius:6px;height:fit-content;white-space:nowrap}
+  .rule.was .badge{color:var(--terra-text);background:var(--terra-t)}
   .rule p{margin:0;font-size:14px}
 
   .cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;max-width:72ch}
   .dd{border:.5px solid var(--line);border-radius:12px;padding:15px 17px;background:var(--card)}
-  .dd h4{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:9px;display:flex;align-items:center;gap:6px}
-  .dd.do h4{color:var(--green-d)} .dd.dont h4{color:var(--terra-d)}
+  .dd h4{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:9px}
+  .dd.do h4{color:var(--green-d)} .dd.dont h4{color:var(--terra-text)}
   .dd ul{list-style:none;font-size:13.5px;color:var(--esp)}
   .dd li{padding:3px 0;line-height:1.45}
 
-  /* swatches */
   .sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0}
   .sw{border:.5px solid var(--line);border-radius:11px;overflow:hidden}
   .sw .chip{height:74px;display:flex;align-items:flex-end;padding:9px 11px;font-family:var(--f-mono);font-size:11px;font-weight:500}
   .sw .meta{padding:9px 11px;background:var(--panel)}
   .sw .meta b{font-size:13px;font-weight:600;display:block}
-  .sw .meta span{font-size:11.5px;color:var(--gray);display:block;margin-top:1px;line-height:1.4}
+  .sw .meta span{font-size:12px;color:var(--gray);display:block;margin-top:1px;line-height:1.4}
 
   table.sem{width:100%;max-width:72ch;border-collapse:collapse;margin:16px 0;font-size:13.5px}
   table.sem th{text-align:left;font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--gray);padding:8px 10px;border-bottom:.5px solid var(--line)}
   table.sem td{padding:9px 10px;border-bottom:.5px solid var(--line-2);vertical-align:top}
-  table.sem .dotcol{width:20px}
   table.sem .cdot{width:13px;height:13px;border-radius:4px;display:inline-block}
 
-  /* type specimens */
   .spec{border:.5px solid var(--line);border-radius:12px;padding:20px 22px;margin:14px 0;background:var(--card);max-width:72ch}
   .spec .role{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--gray);margin-bottom:12px}
   .spec .samp-disp{font-family:var(--f-disp);font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
-  .spec .samp-body{font-family:var(--f-body);font-size:15px;color:var(--esp)}
+  .spec .samp-body{font-family:var(--f-body);font-size:15.5px;color:var(--esp)}
   .spec .samp-mono{font-family:var(--f-mono);font-size:13px;color:var(--esp)}
-  .spec .use{font-size:12.5px;color:var(--gray);margin-top:12px;padding-top:12px;border-top:.5px dashed var(--line)}
+  .spec .samp-jimmy{font-family:var(--f-jimmy);font-style:italic;font-size:17px;color:var(--esp);line-height:1.55}
+  .spec .use{font-size:13px;color:var(--gray);margin-top:12px;padding-top:12px;border-top:.5px dashed var(--line)}
 
-  /* mini component demos */
   .demo{border:.5px solid var(--line);border-radius:13px;overflow:hidden;margin:16px 0;background:var(--panel);max-width:72ch}
   .demo .cap{font-family:var(--f-mono);font-size:11px;color:var(--gray);padding:9px 14px;border-bottom:.5px solid var(--line-2);background:var(--card)}
   .demo .stage{padding:18px}
   .sig-band{background:var(--amber-t);border:.5px solid var(--amber-ln);border-radius:11px;padding:13px 16px}
-  .sig-band .top{display:flex;align-items:center;gap:7px;margin-bottom:7px}
-  .sig-band .eb{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-d)}
+  .sig-band .top{display:flex;align-items:center;gap:7px;margin-bottom:7px;flex-wrap:wrap}
+  .sig-band .eb{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-d)}
   .sig-band .dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}
-  .sig-band .ago{font-family:var(--f-mono);font-size:11px;color:#A9814F;margin-left:auto}
-  .sig-band h5{font-family:var(--f-disp);font-size:15px;font-weight:600}
-  .sig-band h5 em{font-style:normal;color:var(--amber-d)}
+  .sig-band .ago{font-family:var(--f-mono);font-size:12px;color:var(--amber-d);margin-left:auto}
+  .sig-band h5{font-family:var(--f-disp);font-size:15.5px;font-weight:600;line-height:1.35}
+  .sig-band .legal{font-family:var(--f-mono);font-size:12px;color:var(--amber-d);margin-top:5px;line-height:1.5}
   .readrow{display:flex;gap:10px;margin-top:14px}
-  .readrow .jm{width:24px;height:24px;border-radius:50%;background:var(--esp);color:var(--paper);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;box-shadow:0 0 0 1.5px var(--amber);flex-shrink:0}
-  .readrow .eb{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray);margin-bottom:3px}
-  .readrow p{font-family:var(--f-disp);font-style:italic;font-size:13.5px;color:var(--esp);margin:0;line-height:1.5}
+  .readrow .jm{width:26px;height:26px;border-radius:50%;background:var(--esp);color:var(--paper);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;box-shadow:0 0 0 1.5px var(--amber);flex-shrink:0}
+  .readrow .eb{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray);margin-bottom:3px}
+  .readrow p{font-family:var(--f-jimmy);font-style:italic;font-size:15px;color:var(--esp);margin:0;line-height:1.55}
+  .stackrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+  .chipx{font-family:var(--f-mono);font-size:12px;padding:4px 10px;border-radius:7px;background:var(--card-2);border:.5px solid var(--line);color:var(--esp)}
 
   .mstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
   .mc{background:var(--card);border:.5px solid var(--line);border-radius:11px;padding:12px}
+  .mc .lb2{display:flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--gray)}
+  .mc .lb2 svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
   .mc .num{font-family:var(--f-disp);font-size:22px;font-weight:600;margin-top:8px;line-height:1}
-  .mc .lb{font-size:11px;color:var(--gray);margin-top:4px}
-  .mc.hero{background:var(--ink)} .mc.hero .num{color:var(--paper)} .mc.hero .lb{color:#A79E90}
-  .mc .dt{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px}
+  .mc .sub2{font-size:12px;color:var(--gray);margin-top:4px}
+  .mc.amberc{background:var(--amber-t);border-color:var(--amber-ln)}
+  .mc.amberc .lb2{color:var(--amber-d)}
+  .mc.hero{background:var(--ink);border-color:var(--ink)} .mc.hero .num{color:var(--paper)} .mc.hero .lb2,.mc.hero .sub2{color:#B7AC9C}
 
-  .btns{display:flex;gap:9px;flex-wrap:wrap}
-  .b{font-size:13px;font-weight:600;padding:9px 15px;border-radius:9px;display:inline-flex;align-items:center;gap:6px}
+  .btns{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+  .b{font-size:13.5px;font-weight:600;padding:9px 15px;border-radius:9px;display:inline-flex;align-items:center;gap:6px;border:.5px solid transparent;background:none;cursor:pointer;color:inherit;font-family:inherit}
   .b.ink{background:var(--ink);color:var(--paper)}
   .b.green{background:var(--green);color:#fff}
-  .b.terra{background:transparent;color:var(--terra);border:.5px solid var(--terra)}
+  .b.terra{color:var(--terra-text);border-color:var(--terra)}
+  .b.ghost{color:var(--gray);border-color:var(--line)}
+  .b svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-  .bubble{max-width:78%;background:#fff;border-radius:4px 12px 12px 12px;padding:9px 12px;font-size:13.5px;box-shadow:0 1px .5px rgba(11,20,26,.13);color:#111B21}
-  .bubble .accent{border-left:3px solid var(--amber);background:#F0F2F0;border-radius:4px;padding:6px 9px;margin-top:6px;font-size:12px;font-style:italic;color:#3B4A54}
+  .conf .cr{display:flex;align-items:center;gap:8px;font-size:13px;padding:5px 0;border-bottom:.5px dashed var(--line-2);max-width:340px}
+  .conf .cr:last-child{border:none}
+  .conf .bar{flex:1;height:5px;border-radius:3px;background:var(--line-2);overflow:hidden}
+  .conf .bar i{display:block;height:100%;border-radius:3px}
+  .conf .pct{font-family:var(--f-mono);font-size:11.5px;width:40px;text-align:right}
 
-  footer{border-top:.5px solid var(--line);padding-top:24px;font-size:13px;color:var(--gray)}
+  .confirmq{background:var(--card);border:.5px solid var(--line);border-radius:10px;padding:12px 14px;max-width:420px}
+  .confirmq p{font-family:var(--f-jimmy);font-style:italic;font-size:14px;color:var(--esp);line-height:1.5;margin-bottom:9px}
+  .bx{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:7px;border:.5px solid var(--line);background:var(--card-2);cursor:pointer;font-family:inherit;color:inherit}
+  .bx.yes{background:var(--green-t);border-color:var(--green);color:var(--green-d)}
+
+  .led-day{display:flex;gap:14px;padding:10px 0;border-bottom:.5px solid var(--line-2);align-items:baseline}
+  .led-day .d{font-family:var(--f-mono);font-size:12px;color:var(--gray);width:84px;flex-shrink:0}
+  .led-day p{font-size:14px;color:var(--esp);margin:0}
+  .led-day p b{font-weight:600;color:var(--ink)}
+  .led-day .quiet{color:var(--gray)}
+
+  /* slack card mock */
+  .slack{background:#fff;border:1px solid #DDD;border-radius:9px;padding:12px 14px;font-family:-apple-system,'Segoe UI',sans-serif;font-size:14px;color:#1D1C1D;max-width:520px}
+  .slack .sh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .slack .sav{width:24px;height:24px;border-radius:5px;background:var(--esp);color:var(--paper);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;box-shadow:0 0 0 1.5px var(--amber)}
+  .slack .sh b{font-weight:700}.slack .sh span{font-size:12px;color:#616061}
+  .slack .att{border-left:3px solid var(--amber);padding:8px 12px;margin:8px 0;background:#F8F8F8;border-radius:0 6px 6px 0}
+  .slack .att .t{font-weight:700;font-size:13.5px}
+  .slack .att .m{font-size:12px;color:#616061;font-family:var(--f-mono)}
+  .slack .att .read{font-family:var(--f-jimmy);font-style:italic;color:#454245;font-size:13.5px;margin-top:6px}
+  .slack .sbtns{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .slack .sb{font-size:12.5px;font-weight:600;border:1px solid #BBB;border-radius:5px;padding:5px 11px;background:#fff;cursor:pointer;font-family:inherit}
+  .slack .sb.p{background:#007A5A;border-color:#007A5A;color:#fff}
+
+  footer{border-top:.5px solid var(--line);padding-top:24px;font-size:13.5px;color:var(--gray)}
 
   @media (max-width:860px){
     .layout{grid-template-columns:1fr}
@@ -138,61 +179,72 @@
     <a href="#type"><span class="n">06</span>Typography</a>
     <a href="#icons"><span class="n">07</span>Iconography</a>
     <a href="#components"><span class="n">08</span>Components</a>
-    <a href="#layout"><span class="n">09</span>Layout</a>
-    <a href="#principles"><span class="n">10</span>Principles</a>
+    <a href="#slack"><span class="n">09</span>Jimmy in Slack</a>
+    <a href="#layout"><span class="n">10</span>Layout</a>
+    <a href="#principles"><span class="n">11</span>Principles</a>
   </nav>
 
   <main>
-    <div class="sec-eyebrow">Design System · v0.1</div>
+    <div class="sec-eyebrow">Design System · v0.2</div>
     <h1>Flush Dog</h1>
-    <p class="lead">An intent-based customer-acquisition platform. Flush Dog watches the market for real buying signals; Jimmy, its AI rep, drafts the outreach — and nothing sends without a human&rsquo;s approval.</p>
+    <p class="lead">The first AI sales rep built for people who sell to Main Street. Flush Dog watches the public record — permits, licences, registrations — for the moment a local business is opening, expanding, or building. Jimmy drafts the outreach; nothing sends without your approval.</p>
     <div class="meta-line">Flush Dog &mdash; named for the flushing bird-dog that works murky terrain, driving hidden game into the open for the hunter&rsquo;s deliberate shot</div>
+
+    <div class="changelog">
+      <b>v0.1 → v0.2 — what changed and why</b>
+      <p><strong>ICP moved to US Main Street.</strong> Every specimen re-set from B2B SaaS (Series B, AE roles) to public-record data (TABC filings, buildout permits). The WhatsApp surface died with the US pivot; <strong>Slack is Jimmy's conversation channel</strong> (§09). LinkedIn dropped from the channel set.</p>
+      <p><strong>Contrast &amp; scale fixed for the real buyer.</strong> Base type 15→16px, component floor 13px; both grays darkened to pass AA. This product is read in a truck, in sunlight, by someone in their fifties.</p>
+      <p><strong>Jimmy got a real voice.</strong> Source Serif 4 italic added — v0.1 specified an italic in a stack that had no serif and no true italics.</p>
+      <p><strong>Amber rewritten as a whitelist</strong> (it was leaking: nav active-states, hero-card icons). Funnel corrected (Sent existed nowhere). New components: evidence rail, confidence display, contact confirmation, the ledger/empty state, and the <em>bad signal</em> verdict.</p>
+    </div>
     <div class="hr"></div>
 
     <section id="thesis">
       <div class="sec-eyebrow">01 — The thesis</div>
-      <h2>Cold is dead. Timing wins.</h2>
-      <p>Cold outreach is broken because it&rsquo;s blind, bulk, impersonal, and unaccountable &mdash; spray-and-pray. Flush Dog is the exact inverse: it moves only on <strong>real intent signals</strong> (funding, hiring spikes, expansions, leadership changes), stays selective, tailors every touch, and <strong>never sends without your approval</strong>.</p>
-      <p>The differentiator isn&rsquo;t automation or volume &mdash; it&rsquo;s <strong>intelligent restraint</strong>. That single idea is the north star for every design decision below: perception before pitch, signal over noise, the human always in the loop.</p>
+      <h2>Built for the people every AI sales tool ignored</h2>
+      <p>Every AI sales rep on the market was built for software companies selling to software companies — funding-round signals, LinkedIn sequences, VP-level contact databases. None of it can find a restaurant that&rsquo;s about to open.</p>
+      <p>Flush Dog&rsquo;s buyer sells to Main Street: the POS reseller, the commercial cleaner, the distributor, the local agency. Their prospects open, expand, license, and build <strong>in public</strong>. Flush Dog watches that public record, moves only on real signals, and <strong>never sends without approval</strong>. The differentiator is <strong>intelligent restraint</strong> — and for a buyer with one reputation in a town where everyone talks, restraint isn&rsquo;t a philosophy, it&rsquo;s protection.</p>
     </section>
 
     <section id="architecture">
       <div class="sec-eyebrow">02 — Brand architecture</div>
       <h2>Two brands, one product</h2>
-      <p>You&rsquo;re designing a company <em>and</em> an employee who works there. Keeping them distinct is what lets the platform stay credible while the agent stays warm.</p>
       <h3>Flush Dog — the platform</h3>
-      <p>What&rsquo;s on the invoice and the login. Carries the manifesto and enterprise credibility. It&rsquo;s the watchful perception engine &mdash; the bird that hovers dead-still, reads the field, and waits for the right moment. Named separately from the agent so you can add more AI reps to the roster later without renaming anything.</p>
+      <p>What&rsquo;s on the invoice and the login. The watchful perception engine reading the public record. Named separately from the agent so more AI reps can join the roster later without renaming anything.</p>
       <h3>Jimmy — the agent</h3>
-      <p>The rep you &ldquo;hire.&rdquo; Human, warm, has a voice and a face. He takes what Flush Dog spots and does the outreach. Division of labor: <strong>Flush Dog is the perception; Jimmy is the colleague.</strong> &ldquo;Flush Dog found the opening, Jimmy drafted the approach, you make the call.&rdquo;</p>
+      <p>The rep you &ldquo;hire.&rdquo; Human, warm, has a voice. Division of labor: <strong>Flush Dog is the perception; Jimmy is the colleague.</strong> &ldquo;Flush Dog found the filing, Jimmy drafted the approach, you make the call.&rdquo;</p>
     </section>
 
     <section id="jimmy">
       <div class="sec-eyebrow">03 — The agent</div>
       <h2>Jimmy — character sheet</h2>
-      <p><strong>Who he is:</strong> your AI outbound rep. He knows every trick in the cold-outreach book &mdash; and does it the honest way, on purpose.</p>
-      <p><strong>Personality:</strong> witty, patient, sharp, honest. Quick and observant, easygoing, a little dry. Confident because he&rsquo;s <em>prepared</em>, never because he&rsquo;s loud. The rep everyone likes because he&rsquo;s genuinely good and never makes you feel worked.</p>
-      <p><strong>Signature move:</strong> leads with what he noticed. Perception first, pitch second.</p>
-      <p><strong>His one sacred rule:</strong> he drafts everything, sends nothing without your nod &mdash; framed as respect (&ldquo;your name&rsquo;s on it, so it&rsquo;s your call&rdquo;), not as a limitation. This is HITL expressed as character, not disclaimer.</p>
-      <div class="rule"><span class="badge">Note</span><p>Jimmy is the ingenious closer &mdash; the rep who could sell anything to anyone purely because he&rsquo;s that sharp, that prepared, and genuinely persuasive. Honesty is a given, not a redemption arc: he wins on insight and timing, never on tricks.</p></div>
+      <p><strong>Who he is:</strong> your AI outbound rep. Knows every trick in the cold-outreach book — and does it the honest way, on purpose.</p>
+      <p><strong>Personality:</strong> witty, patient, sharp, honest. Confident because he&rsquo;s <em>prepared</em>, never because he&rsquo;s loud.</p>
+      <p><strong>Signature move:</strong> leads with what he noticed — the permit, the licence, the hiring post. Perception first, pitch second.</p>
+      <p><strong>His sacred rule:</strong> drafts everything, sends nothing without your nod — framed as respect (&ldquo;your name&rsquo;s on it, so it&rsquo;s your call&rdquo;), not limitation.</p>
+      <p><strong>He shows his uncertainty</strong> (v0.2): &ldquo;I&rsquo;m about 60% sure this is her&rdquo; is in character, not a weakness. Confidence made visible is what earns trust in his judgment.</p>
+      <div class="rule"><span class="badge">Note</span><p>Jimmy wins on insight and timing, never on tricks. Honesty is a given, not a redemption arc.</p></div>
     </section>
 
     <section id="voice">
       <div class="sec-eyebrow">04 — Voice &amp; tone</div>
-      <h2>Two voices, split by channel</h2>
-      <p><strong>Platform voice</strong> (marketing / manifesto): opinionated, confident, a little contrarian. It calls BS on spray-and-pray. Example: &ldquo;Cold outreach isn&rsquo;t a numbers game anymore. It&rsquo;s a timing game. Flush Dog plays timing.&rdquo;</p>
-      <p><strong>Jimmy&rsquo;s voice</strong> (in-product): a warm coworker, never a system notification. Register shifts by surface &mdash; considered on the dashboard, terse and thumb-friendly on WhatsApp.</p>
+      <h2>Two voices, split by surface</h2>
+      <p><strong>Platform voice</strong> (marketing / manifesto): opinionated, confident. Example: &ldquo;They built AI sales reps for software companies. Nobody built one for the guy who sells to the businesses on his street.&rdquo;</p>
+      <p><strong>Jimmy&rsquo;s voice</strong> (in-product): a warm coworker, never a system notification. Considered on the dashboard; terse and conversational in Slack.</p>
       <div class="cols2">
         <div class="dd do"><h4>Do</h4><ul>
           <li>Lead with the signal / what he noticed</li>
-          <li>Be specific and calm; confidence through detail</li>
-          <li>Defer at every decision &mdash; &ldquo;your call&rdquo;</li>
+          <li>Show the evidence and the confidence</li>
+          <li>Defer at every decision — &ldquo;your call&rdquo;</li>
           <li>Restate the promise: &ldquo;not sending till you say go&rdquo;</li>
+          <li>Make quiet days read as diligence, not absence</li>
         </ul></div>
         <div class="dd dont"><h4>Don&rsquo;t</h4><ul>
-          <li>Hype &mdash; no &ldquo;🚀 skyrocket your pipeline&rdquo;</li>
+          <li>Hype — no &ldquo;🚀 skyrocket your pipeline&rdquo;</li>
           <li>Sound like a system alert or a bot</li>
           <li>Presume to have sent anything</li>
-          <li>Bury the insight under the pitch</li>
+          <li>Celebrate volume — big numbers are the enemy&rsquo;s brag</li>
+          <li>Fake certainty about a contact or a signal</li>
         </ul></div>
       </div>
     </section>
@@ -200,103 +252,172 @@
     <section id="color">
       <div class="sec-eyebrow">05 — Color</div>
       <h2>Warm foundation, one disciplined signal</h2>
-      <p>Deliberately the opposite of the cold blue-violet gradient every AI-SaaS defaults to. Grounded, warm, human &mdash; with <strong>one signal color that only appears when something real is detected.</strong> Color becomes a promise.</p>
+      <p>Deliberately the opposite of the cold blue-violet AI-SaaS default. Grounded, warm, human — with <strong>one signal color that appears only when something real is detected.</strong></p>
       <div class="sw-grid">
         <div class="sw"><div class="chip" style="background:#F1EBE0;color:#4A3F35">#F1EBE0</div><div class="meta"><b>Paper</b><span>Page background</span></div></div>
         <div class="sw"><div class="chip" style="background:#1C1917;color:#F1EBE0">#1C1917</div><div class="meta"><b>Ink</b><span>Text, foundation, primary</span></div></div>
         <div class="sw"><div class="chip" style="background:#4A3F35;color:#F1EBE0">#4A3F35</div><div class="meta"><b>Espresso</b><span>Secondary text, depth</span></div></div>
-        <div class="sw"><div class="chip" style="background:#E1913A;color:#412402">#E1913A</div><div class="meta"><b>Signal Amber</b><span>The brand accent &mdash; signals only</span></div></div>
+        <div class="sw"><div class="chip" style="background:#E1913A;color:#412402">#E1913A</div><div class="meta"><b>Signal Amber</b><span>Whitelist only — see below</span></div></div>
         <div class="sw"><div class="chip" style="background:#FBEFD7;color:#6B4310">#FBEFD7</div><div class="meta"><b>Amber tint</b><span>Signal backgrounds</span></div></div>
-        <div class="sw"><div class="chip" style="background:#3E8A63;color:#fff">#3E8A63</div><div class="meta"><b>Go Green</b><span>Approve, positive, sent</span></div></div>
-        <div class="sw"><div class="chip" style="background:#C05640;color:#fff">#C05640</div><div class="meta"><b>Terracotta</b><span>Send back, hold &mdash; a pause</span></div></div>
-        <div class="sw"><div class="chip" style="background:#8A8178;color:#fff">#8A8178</div><div class="meta"><b>Warm Gray</b><span>Muted UI, resting states</span></div></div>
+        <div class="sw"><div class="chip" style="background:#3E8A63;color:#fff">#3E8A63</div><div class="meta"><b>Go Green</b><span>Approve, sent, positive — one job</span></div></div>
+        <div class="sw"><div class="chip" style="background:#C05640;color:#fff">#C05640</div><div class="meta"><b>Terracotta</b><span>Fills — send back, hold</span></div></div>
+        <div class="sw"><div class="chip" style="background:#8F3A29;color:#fff">#8F3A29</div><div class="meta"><b>Terracotta text</b><span>v0.2 — terra at text sizes</span></div></div>
+        <div class="sw"><div class="chip" style="background:#6B6257;color:#fff">#6B6257</div><div class="meta"><b>Warm Gray</b><span>v0.2 darkened — AA at 13px</span></div></div>
+        <div class="sw"><div class="chip" style="background:#857B6E;color:#fff">#857B6E</div><div class="meta"><b>Gray 2</b><span>v0.2 darkened — large text only</span></div></div>
         <div class="sw"><div class="chip" style="background:#E4DBCB;color:#4A3F35">#E4DBCB</div><div class="meta"><b>Line</b><span>Borders, dividers</span></div></div>
+        <div class="sw"><div class="chip" style="background:#6B4310;color:#fff">#6B4310</div><div class="meta"><b>Focus</b><span>v0.2 — focus rings, keyboard nav</span></div></div>
       </div>
+
+      <h3>The amber whitelist (v0.2 — enumerated, not a principle)</h3>
+      <p>Amber may appear in <strong>exactly these places and nowhere else</strong>:</p>
+      <table class="sem">
+        <tr><th></th><th>Allowed use</th></tr>
+        <tr><td>1</td><td>The signal band on a lead card</td></tr>
+        <tr><td>2</td><td>The &ldquo;surfaced&rdquo; metric card (the count <em>is</em> the signal)</td></tr>
+        <tr><td>3</td><td>The live scouting dot</td></tr>
+        <tr><td>4</td><td>Jimmy&rsquo;s avatar ring</td></tr>
+        <tr><td>5</td><td>Signal chips / the review-queue badge</td></tr>
+        <tr><td>6</td><td>The logo mark</td></tr>
+      </table>
+      <div class="rule was"><span class="badge">v0.1 bug</span><p>v0.1 specified an amber nav active-state — a violation of its own core rule, and the first thing a developer would have built. <strong>Nav active is paper-on-ink.</strong> Amber never decorates navigation, buttons, borders, or icons outside the whitelist.</p></div>
+
       <h3>Semantic map</h3>
       <table class="sem">
-        <tr><th class="dotcol"></th><th>Color</th><th>Means</th></tr>
-        <tr><td><span class="cdot" style="background:#E1913A"></span></td><td>Amber</td><td>A real signal / your attention is wanted. Never decorative.</td></tr>
-        <tr><td><span class="cdot" style="background:#3E8A63"></span></td><td>Green</td><td>Approve, send, positive outcome, high confidence.</td></tr>
-        <tr><td><span class="cdot" style="background:#C05640"></span></td><td>Terracotta</td><td>Send back, hold, needs attention. A pause &mdash; not an alarm.</td></tr>
+        <tr><th style="width:20px"></th><th>Color</th><th>Means</th></tr>
+        <tr><td><span class="cdot" style="background:#E1913A"></span></td><td>Amber</td><td>A real signal / your attention is wanted. Whitelist above.</td></tr>
+        <tr><td><span class="cdot" style="background:#3E8A63"></span></td><td>Green</td><td>Approve, send, positive outcome. <strong>One job</strong> — never status, never confidence, never &ldquo;active,&rdquo; never an empty state.</td></tr>
+        <tr><td><span class="cdot" style="background:#C05640"></span></td><td>Terracotta</td><td>Send back, hold. A pause, not an alarm. <strong>Never red</strong> — rejection is judgment, not error (and rejections are the moat&rsquo;s data).</td></tr>
         <tr><td><span class="cdot" style="background:#1C1917"></span></td><td>Ink</td><td>Foundation, primary actions, the &ldquo;this is on you&rdquo; surface.</td></tr>
       </table>
-      <div class="rule"><span class="badge">Core rule</span><p><strong>Amber discipline.</strong> Signal Amber appears only where a genuine intent signal or a &ldquo;needs you&rdquo; state exists &mdash; signal bands, the surfaced metric, live dots, the review badge. The moment amber decorates a button or border, it stops meaning anything. Guard it ruthlessly.</p></div>
-      <div class="rule"><span class="badge">Rule</span><p><strong>Terracotta, never red.</strong> Rejecting a draft isn&rsquo;t an error &mdash; it&rsquo;s judgment. Red makes every decline feel like a mistake; terracotta makes approving and holding both feel like normal parts of the job.</p></div>
+
+      <h3>Confidence scale (v0.2 — new)</h3>
+      <p>Confidence is a <strong>scale, not a traffic light.</strong> High-confidence-as-green forces medium into yellow and low into red, and then every uncertain contact looks like an error. Confidence renders as <strong>ink at three opacities</strong>:</p>
+      <div class="conf" style="margin-bottom:14px">
+        <div class="cr"><span style="width:70px">High</span><span class="bar"><i style="width:92%;background:var(--conf-hi)"></i></span><span class="pct">92%</span></div>
+        <div class="cr"><span style="width:70px">Medium</span><span class="bar"><i style="width:64%;background:var(--conf-md)"></i></span><span class="pct">64%</span></div>
+        <div class="cr"><span style="width:70px">Low</span><span class="bar"><i style="width:38%;background:var(--conf-lo)"></i></span><span class="pct">38%</span></div>
+      </div>
+      <div class="rule"><span class="badge">Rule</span><p><strong>Semantic color never travels alone.</strong> Green vs terracotta wash out under deuteranopia — every semantic state pairs color with a shape or label. No color-only status dots.</p></div>
     </section>
 
     <section id="type">
       <div class="sec-eyebrow">06 — Typography</div>
-      <h2>Three roles</h2>
-      <div class="spec"><div class="role">Display — Space Grotesk (600)</div><div class="samp-disp">Cold is dead. Timing wins.</div><div class="use">Headlines, numbers, the manifesto voice. Warm grotesque &mdash; modern but not cold.</div></div>
-      <div class="spec"><div class="role">Body / UI — Inter (400–600)</div><div class="samp-body">Northwind Robotics closed a $40M Series B and opened six AE roles this week &mdash; a strong fit for your onboarding offer. Jimmy drafted a three-touch sequence, ready for your review.</div><div class="use">Dense dashboard UI, tables, inline editing. Highly legible; clarity over character.</div></div>
-      <div class="spec"><div class="role">Telemetry — JetBrains Mono (400–500)</div><div class="samp-mono">09:12 · $40M SERIES B — NORTHWIND ROBOTICS · detected 2h ago</div><div class="use">Eyebrows, timestamps, domains, sources, the &ldquo;scouting&rdquo; feed. Used sparingly, where Jimmy shows his work &mdash; it makes the perception feel instrumented.</div></div>
+      <h2>Four roles — each marks whose voice is speaking</h2>
+      <p><strong>Base 16px, component floor 13px</strong> (v0.2). This product is read in a truck, in sunlight, by someone in their fifties. All four families are <strong>self-hosted in production</strong> — same reasoning as inline icons: nothing brand-critical loads from a CDN.</p>
+      <div class="spec"><div class="role">Display — Space Grotesk (600)</div><div class="samp-disp">8 surfaced. 3 worth your time.</div><div class="use">Headlines, numbers, the manifesto voice. No true italic exists in this family — never fake-slant it; italic belongs to Jimmy&rsquo;s serif.</div></div>
+      <div class="spec"><div class="role">Body / UI — Inter (400–600)</div><div class="samp-body">A TABC Mixed Beverage Permit was filed Monday for 412 E 6th St. Jimmy matched it to a $180k buildout permit and a hiring post, and drafted a first touch for your review.</div><div class="use">Dense dashboard UI, tables, inline editing. Clarity over character.</div></div>
+      <div class="spec"><div class="role">Jimmy&rsquo;s voice — Source Serif 4 italic (v0.2 — new)</div><div class="samp-jimmy">This bar opens in about ten weeks and hasn&rsquo;t picked a POS yet — this is exactly your window.</div><div class="use">Jimmy&rsquo;s read, his confirmation questions, his Slack asides. The serif italic visually separates his <em>judgment</em> from the platform&rsquo;s <em>data</em> — the product&rsquo;s typographic signature. (v0.1 specified an italic that didn&rsquo;t exist in the stack; this fixes it.)</div></div>
+      <div class="spec"><div class="role">Telemetry — JetBrains Mono (400–500)</div><div class="samp-mono">TABC MB PERMIT · MG HOSPITALITY GROUP LLC dba MARIA'S CANTINA · TRAVIS CO. · filed Mon</div><div class="use">Eyebrows, timestamps, legal names, filing references, the ledger. Where Flush Dog shows its work — makes the perception feel instrumented.</div></div>
     </section>
 
     <section id="icons">
       <div class="sec-eyebrow">07 — Iconography</div>
-      <h2>Inline, stroked, dependency-free</h2>
-      <p>Icons are line-style (1.9px stroke, round caps/joins, 24&times;24 viewBox), inlined as SVG rather than loaded from a CDN &mdash; so nothing can be blocked at runtime. They inherit <code>currentColor</code>, so an icon in an amber context reads amber, in a green button reads white, automatically. Keep them functional and quiet; never let an icon carry meaning that the color system reserves (e.g. don&rsquo;t amber-tint a non-signal icon).</p>
+      <h2>Inline, stroked, dependency-free — no exceptions</h2>
+      <p>Icons are line-style (1.9px stroke, round caps/joins, 24&times;24 viewBox), inlined as SVG, inheriting <code>currentColor</code>. <strong>Unicode glyphs (◎ ↩ ◷ ▤) are banned</strong> (v0.2) — they render differently per OS and read as placeholder art; v0.1&rsquo;s own metric cards violated this. Never let an icon carry meaning the color system reserves.</p>
     </section>
 
     <section id="components">
       <div class="sec-eyebrow">08 — Components</div>
-      <h2>The core set</h2>
+      <h2>The core set — specimens are real public records</h2>
+      <p>All specimen content is Main Street data: legal names, dba lines, street addresses, filing types. Real records are longer and uglier than &ldquo;$40M Series B&rdquo; — components are sized for the truth. Numbers are small and worn proudly: <strong>restraint is the product; volume is the enemy&rsquo;s brag.</strong></p>
 
       <h3>Signal &amp; lead card</h3>
-      <p>Leads with the <strong>signal, first and biggest</strong> &mdash; perception before pitch. Then who it is + fit, then Jimmy&rsquo;s one-line read (the anti-spam proof), then the drafted action, then the decision. Amber lives in the signal band and almost nowhere else.</p>
-      <div class="demo"><div class="cap">signal band + Jimmy&rsquo;s read</div><div class="stage">
+      <div class="demo"><div class="cap">signal band + stacked signals + Jimmy&rsquo;s read</div><div class="stage">
         <div class="sig-band">
-          <div class="top"><span class="dot"></span><span class="eb">Intent signal</span><span class="ago">detected 2h ago</span></div>
-          <h5>Raised a <em>$40M Series B</em> and opened <em>6 AE roles</em> this week</h5>
+          <div class="top"><span class="dot"></span><span class="eb">Intent signal · licence + permit + hiring</span><span class="ago">filed Mon · surfaced 22h ago</span></div>
+          <h5>New TABC Mixed Beverage Permit — a full bar is opening at 412 E 6th St</h5>
+          <div class="legal">MG HOSPITALITY GROUP LLC dba MARIA'S CANTINA · applicant: Maria Gonzalez · Travis Co.</div>
         </div>
-        <div class="readrow"><div class="jm">J</div><div><div class="eb">Why Jimmy flagged this</div><p>Fresh capital and a sales team built from zero &mdash; your onboarding platform is exactly what week one needs.</p></div></div>
+        <div class="readrow"><div class="jm">J</div><div><div class="eb">Why Jimmy flagged this</div><p>A mixed-beverage permit plus a $180k buildout plus a &ldquo;hiring servers&rdquo; post — this bar opens in about ten weeks and hasn&rsquo;t picked a POS yet.</p></div></div>
+        <div class="stackrow"><span class="chipx">TABC filing</span><span class="chipx">Buildout permit · $180k</span><span class="chipx">Hiring 8 servers</span></div>
       </div></div>
-      <div class="rule"><span class="badge">Rule</span><p>Jimmy&rsquo;s read is set in the display serif&rsquo;s italic &mdash; visually separating his <em>judgment</em> from the platform&rsquo;s <em>data</em>. Flush Dog reports facts in clean sans; Jimmy speaks in a warmer voice.</p></div>
+      <div class="rule"><span class="badge">Rule</span><p><strong>Stacked signals beat single signals.</strong> The card shows the stack as chips — the count of independent evidence is the strength of the claim. The legal/dba line is mono: it&rsquo;s the record, not the pitch.</p></div>
 
-      <h3>Review console (master-detail)</h3>
-      <p>A lean queue on the left; on selection, full context renders on the right. This is a triage surface &mdash; seeing the evidence and the draft side-by-side is what makes fast, confident decisions possible. Three principles: <strong>the words are the hero</strong> (you&rsquo;re approving what Jimmy will say, editable in place); <strong>rejection is a handoff, not a delete</strong> (&ldquo;Send back to Jimmy&rdquo; returns it to revise); <strong>you must feel like the sender</strong> (explicit copy and timing, in your name, because you said so).</p>
-      <div class="demo"><div class="cap">the decision — semantic buttons</div><div class="stage"><div class="btns">
-        <button class="b terra"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5V20"/></svg> Send back</button>
-        <button class="b ink"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg> Edit inline</button>
-        <button class="b green"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Approve &amp; queue</button>
-      </div></div></div>
+      <h3>Review console (queue · words · evidence)</h3>
+      <p>Three panes: lean queue left, <strong>the words in the middle</strong> (editable in place — you&rsquo;re approving what Jimmy will say), and the <strong>evidence rail</strong> right (v0.2 — new): the filing, the crawled sources, the confidence breakdown, the contact confirmation. Seeing evidence beside the draft is what makes fast, confident decisions possible.</p>
+      <div class="demo"><div class="cap">the decision — four verdicts (v0.2 adds &ldquo;bad signal&rdquo;)</div><div class="stage">
+        <div class="btns">
+          <button class="b green"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Approve &amp; queue</button>
+          <button class="b ink"><svg viewBox="0 0 24 24"><path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Edit inline</button>
+          <button class="b terra"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5A5.5 5.5 0 0 1 20 14.5V20"/></svg>Send back</button>
+          <button class="b ghost"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>Bad signal</button>
+        </div>
+        <p style="font-size:13px;color:var(--gray);margin:10px 0 0">Send back = <em>the draft is wrong</em> (returns to Jimmy to revise). Bad signal = <em>don&rsquo;t show me these</em> (teaches Jimmy what not to watch). Different verdicts, different data — the approval log needs both.</p>
+      </div></div>
 
-      <h3>Metric scorecards</h3>
-      <p>Read left-to-right as the funnel: what the machine did, what&rsquo;s slipping, what&rsquo;s on you. Each card carries a second number (the insight) beneath the headline. Only the &ldquo;surfaced&rdquo; card is amber (it <em>is</em> the signal); the &ldquo;awaiting review&rdquo; card is inverted Ink &mdash; the HITL heartbeat, the one thing only you can do.</p>
+      <h3>Contact confirmation (v0.2 — new)</h3>
+      <p>Contact resolution is a HITL step, same gesture as approval. Jimmy states his evidence and his uncertainty in his own voice:</p>
+      <div class="demo"><div class="cap">Jimmy asks — the Contact Engine&rsquo;s stage 6</div><div class="stage">
+        <div class="confirmq">
+          <p>The filing names Maria, and the About page on mariascantina.com matches. I think maria@mariascantina.com is her — right person?</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="bx yes">✓ That&rsquo;s her</button><button class="bx">✎ Fix it</button><button class="bx">✗ Wrong</button><button class="bx">? Unsure</button></div>
+        </div>
+        <p style="font-size:13px;color:var(--gray);margin:10px 0 0">Never present a contact without the evidence trail. If no owner is found, <strong>don&rsquo;t fabricate</strong> — use the verified business email and a first line that doesn&rsquo;t fake familiarity.</p>
+      </div></div>
+
+      <h3>Metric strip — the true funnel</h3>
+      <p>v0.2 corrects the order and adds the missing stage: <strong>Surfaced → Awaiting review → Sent → Replied.</strong> Only &ldquo;surfaced&rdquo; is amber (whitelist item 2); &ldquo;awaiting review&rdquo; is inverted Ink — the one thing only you can do. No growth deltas, no &ldquo;▲ vs. yesterday&rdquo; — analytics theater celebrates volume, and volume is not the product.</p>
       <div class="demo"><div class="cap">dashboard header strip</div><div class="stage"><div class="mstrip">
-        <div class="mc"><div class="dt" style="background:#FBEFD7;color:#6B4310">◎</div><div class="num">142</div><div class="lb">Surfaced</div></div>
-        <div class="mc"><div class="dt" style="background:#E7F1EA;color:#2C6647">↩</div><div class="num">37</div><div class="lb">Replies</div></div>
-        <div class="mc"><div class="dt" style="background:#F6F1E7;color:#4A3F35">◷</div><div class="num">24</div><div class="lb">Follow-ups</div></div>
-        <div class="mc hero"><div class="dt" style="background:rgba(225,145,58,.18);color:#E1913A">▤</div><div class="num">9</div><div class="lb">Awaiting review</div></div>
+        <div class="mc amberc"><div class="lb2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg>Surfaced</div><div class="num">8</div><div class="sub2">3 worth your time</div></div>
+        <div class="mc hero"><div class="lb2"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z"/></svg>Awaiting review</div><div class="num">3</div><div class="sub2">the only thing on you</div></div>
+        <div class="mc"><div class="lb2"><svg viewBox="0 0 24 24"><path d="m3 12 18-9-6 18-3-7-9-2z"/></svg>Sent</div><div class="num">12</div><div class="sub2">in your name</div></div>
+        <div class="mc"><div class="lb2"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5A5.5 5.5 0 0 1 20 14.5V20"/></svg>Replied</div><div class="num">4</div><div class="sub2">33% reply rate</div></div>
       </div></div></div>
 
-      <h3>WhatsApp template</h3>
-      <p>On WhatsApp we don&rsquo;t own the pixels &mdash; the brand lives entirely in <strong>Jimmy&rsquo;s voice, his amber-ringed avatar, and the interaction rhythm.</strong> The HITL gesture compresses to a thumb two ways: interactive buttons and a keyword fallback (&ldquo;A approve · E edit · S skip&rdquo;). The promise gets restated in his own words every time.</p>
-      <div class="demo"><div class="cap">Jimmy in chat</div><div class="stage" style="background:#EFEAE2">
-        <div class="bubble">morning 👋 quiet night but one gem &mdash; Northwind raised $40M and they&rsquo;re hiring 6 AEs. perfect timing for your pitch.
-          <div class="accent">&ldquo;Hi Dana &mdash; congrats on the raise. saw you&rsquo;re already staffing up the AE team…&rdquo;</div>
+      <h3>The ledger — the empty state is the median day (v0.2 — new)</h3>
+      <p>A tight territory means most days Jimmy finds nothing. The quiet dashboard is where the restraint thesis either reads as diligence or as a broken product — so proof-of-work is a component, not an afterthought:</p>
+      <div class="demo"><div class="cap">Jimmy&rsquo;s ledger</div><div class="stage">
+        <div class="led-day"><span class="d">Today</span><p><b>34 filings checked</b> · 2 matched your territory · <b>1 cleared the bar</b></p></div>
+        <div class="led-day"><span class="d">Mon Jul 13</span><p class="quiet">28 filings checked · none fit. No noise sent your way.</p></div>
+        <div class="led-day"><span class="d">Sun Jul 12</span><p class="quiet">County offices closed · watched job boards · nothing worth your time</p></div>
+      </div></div>
+    </section>
+
+    <section id="slack">
+      <div class="sec-eyebrow">09 — Jimmy in Slack</div>
+      <h2>The conversation channel</h2>
+      <p><em>(Replaces v0.1&rsquo;s WhatsApp template, which died with the US pivot.)</em> Slack is where the user <strong>talks to Jimmy</strong> — briefings, questions, commands. Jimmy lives in a <strong>DM, never a bot channel</strong>: the DM thread is the relationship. We don&rsquo;t own the pixels, so the brand lives in his voice, his amber-ringed avatar, and the interaction rhythm.</p>
+      <div class="demo"><div class="cap">Jimmy in a Slack DM — morning brief + signal card</div><div class="stage" style="background:#F4F4F4">
+        <div class="slack">
+          <div class="sh"><span class="sav">J</span><b>Jimmy</b><span>APP · 8:04 AM</span></div>
+          <div>Morning — quiet night, one gem. New TABC permit on E 6th, and she&rsquo;s already pulling a buildout permit.</div>
+          <div class="att">
+            <div class="t">Maria&rsquo;s Cantina — 412 E 6th St</div>
+            <div class="m">TABC MB PERMIT + BUILDOUT $180K + HIRING · filed Mon</div>
+            <div class="read">Opens in about ten weeks, no POS picked. Your window.</div>
+            <div class="sbtns"><button class="sb p">Review the draft</button><button class="sb">Skip</button><button class="sb">Why this one?</button></div>
+          </div>
         </div>
       </div></div>
+      <h3>Interaction rules</h3>
+      <div class="rule"><span class="badge">Rule</span><p><strong>Reads answer instantly; mutations confirm.</strong> &ldquo;How many signals this week?&rdquo; → immediate answer. &ldquo;Never contact Maria&rsquo;s again&rdquo; → Jimmy restates and asks for a button tap. Suppression lists, territory changes, and pauses never move on free text alone — natural language proposes, buttons commit.</p></div>
+      <div class="rule"><span class="badge">Rule</span><p><strong>Jimmy messages only with a reason:</strong> a morning brief (if there&rsquo;s anything), a signal clearing the bar, a reply arriving, or an answer to a question. No engagement pings, no &ldquo;quiet day!&rdquo; messages. Quiet days are silent — the ledger is where diligence lives.</p></div>
+      <div class="rule"><span class="badge">Rule</span><p><strong>Deep work links out.</strong> Long edits, evidence review, and teaching happen on the dashboard; every Slack card links into its console view. Slack is command and flow — never a second half-alive chat surface duplicated in the web app.</p></div>
     </section>
 
     <section id="layout">
-      <div class="sec-eyebrow">09 — Layout patterns</div>
-      <h2>Shell &amp; console</h2>
-      <p><strong>App shell:</strong> a warm-dark Ink sidebar (keeps the product out of the all-cream default look) with an amber active-state; a light top bar that always shows Jimmy &ldquo;scouting · live.&rdquo; <strong>Header strip:</strong> the four metric cards sit above the workspace, funnel order, ending on the Ink &ldquo;awaiting review&rdquo; card that points down into the queue. <strong>Master-detail console:</strong> the primary workspace &mdash; fixed app frame, the shell holds still while queue and detail scroll internally.</p>
+      <div class="sec-eyebrow">10 — Layout patterns</div>
+      <h2>Shell &amp; rooms</h2>
+      <p><strong>App shell:</strong> warm-dark Ink sidebar; <strong>active state is paper-on-ink</strong> (amber whitelist — not nav); light top bar carrying the territory context line (&ldquo;POS systems → restaurants · Austin metro&rdquo;) and the live scouting dot. Fixed frame — panes scroll internally.</p>
+      <p><strong>The rooms:</strong> <em>Today</em> (funnel strip, needs-you cards, the ledger) · <em>Review</em> (three-pane console) · <em>Pipeline</em> (every business and where it stands — quietly the user&rsquo;s CRM, never called one) · <em>Teach Jimmy</em> (standing rules + patterns mined from the approval log, each one tap to act on) · <em>Territory</em> (the geography drawn as a map, signal toggles with flow estimates — &ldquo;quiet weeks are the setting working, not the product failing&rdquo;) · <em>Protection</em> (SPF/DKIM/DMARC health, guardrails, the do-not-contact list with receipts).</p>
+      <p><strong>Division with Slack:</strong> the dashboard exists for what Slack can&rsquo;t hold — long edits, evidence, teaching, trust. Anything that&rsquo;s a glance or a quick yes belongs in Slack; a dashboard feature that duplicates it gets cut.</p>
+      <p>Reference implementation: <code>flush-dog-dashboard-v0.2.html</code>.</p>
     </section>
 
     <section id="principles">
-      <div class="sec-eyebrow">10 — Governing principles</div>
+      <div class="sec-eyebrow">11 — Governing principles</div>
       <h2>The rules that keep it one product</h2>
-      <div class="rule"><span class="badge">01</span><p><strong>Perception before pitch.</strong> Always lead with the signal &mdash; the reason &mdash; not the name or the ask.</p></div>
-      <div class="rule"><span class="badge">02</span><p><strong>Amber means signal.</strong> One reserved accent for &ldquo;something real happened.&rdquo; Discipline here is what makes five components read as one system.</p></div>
-      <div class="rule"><span class="badge">03</span><p><strong>HITL is personality, not a disclaimer.</strong> &ldquo;Nothing sends until you approve&rdquo; is Jimmy&rsquo;s character and the product&rsquo;s trust story &mdash; surface it warmly, everywhere.</p></div>
-      <div class="rule"><span class="badge">04</span><p><strong>Warm, not cold.</strong> Human foundation, grotesk display, Jimmy&rsquo;s serif voice &mdash; the deliberate opposite of spray-and-pray tech.</p></div>
-      <div class="rule"><span class="badge">05</span><p><strong>Make the human the sender.</strong> Explicit copy, timing, and &ldquo;your call&rdquo; so approval carries real weight.</p></div>
+      <div class="rule"><span class="badge">01</span><p><strong>Perception before pitch.</strong> Lead with the filing — the reason — never the name or the ask.</p></div>
+      <div class="rule"><span class="badge">02</span><p><strong>Amber means signal — whitelist, not principle.</strong> Six allowed uses (§05). Everything else is a violation.</p></div>
+      <div class="rule"><span class="badge">03</span><p><strong>HITL is personality, not a disclaimer.</strong> &ldquo;Nothing sends until you approve&rdquo; is Jimmy&rsquo;s character — and for a buyer with one reputation in a town where everyone talks, it&rsquo;s the trust story.</p></div>
+      <div class="rule"><span class="badge">04</span><p><strong>Show the evidence, show the doubt.</strong> Every claim carries its sources; every contact carries its confidence. Jimmy admitting &ldquo;I&rsquo;m 60% sure&rdquo; is the brand working.</p></div>
+      <div class="rule"><span class="badge">05</span><p><strong>Small numbers, worn proudly.</strong> &ldquo;8 surfaced · 3 worth your time&rdquo; is the brag. Volume metrics, growth deltas, and analytics theater are the enemy&rsquo;s furniture.</p></div>
+      <div class="rule"><span class="badge">06</span><p><strong>Quiet days are the product.</strong> The ledger makes restraint visible. An empty queue with proof of work is success, not an error state.</p></div>
+      <div class="rule"><span class="badge">07</span><p><strong>Make the human the sender.</strong> Their mailbox, their name, their say-so — and their verdicts (including &ldquo;bad signal&rdquo;) are the asset that compounds.</p></div>
     </section>
 
     <footer>
-      Flush Dog Design System · v0.1 · Palette, type, components, voice and name are locked. Logo mark still to be finalized &mdash; a bird-dog / flushing motif.
+      Flush Dog Design System · v0.2 · Supersedes v0.1. Palette extended (terra-text, confidence scale, focus), type re-scaled (16px base) with Source Serif 4 added for Jimmy, amber rewritten as a whitelist, specimens re-set to US Main Street public records, Slack replaces WhatsApp as Jimmy&rsquo;s channel. Logo mark still to be finalized — a bird-dog / flushing motif.
     </footer>
   </main>
 </div>
